@@ -291,6 +291,28 @@ public abstract class BasicDatabase implements Database {
         return insertSql + " RETURNING " + escapeColumnName(column.name());
     }
 
+    /**
+     * Builds the {@code LIMIT}/{@code OFFSET} clause for the given values, including the leading space.
+     * An empty string is returned if neither value is set.
+     * Databases with different pagination syntax can override this method.
+     *
+     * @param limit The maximum number of rows to return, or {@code null} for no limit
+     * @param offset The number of rows to skip, or {@code null} to skip none
+     * @return The SQL clause, or an empty string
+     */
+    public String buildPaginationSql(@Nullable Long limit, @Nullable Long offset) {
+        StringBuilder sql = new StringBuilder();
+        if (limit != null) {
+            sql.append(" LIMIT ").append(limit);
+            if (offset != null) {
+                sql.append(" OFFSET ").append(offset);
+            }
+        } else if (offset != null) {
+            sql.append(" OFFSET ").append(offset).append(" ROWS");
+        }
+        return sql.toString();
+    }
+
     private static void bindParameters(PreparedStatement statement, List<ConstantExpression<?>> parameters) throws SQLException {
         for (int i = 0; i < parameters.size(); i++) {
             SQLUtil.setObject(statement, i + 1, parameters.get(i));

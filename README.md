@@ -11,8 +11,8 @@ repositories {
 
 ```kotlin
 dependencies {
-    implementation("de.fabiexe:sjql:0.7.0")
-    implementation("de.fabiexe:sjql-kotlin:0.7.0")
+    implementation("de.fabiexe:sjql:0.7.1")
+    implementation("de.fabiexe:sjql-kotlin:0.7.1")
 }
 ```
 
@@ -31,12 +31,12 @@ dependencies {
     <dependency>
         <groupId>de.fabiexe</groupId>
         <artifactId>sjql</artifactId>
-        <version>0.7.0</version>
+        <version>0.7.1</version>
     </dependency>
     <dependency>
         <groupId>de.fabiexe</groupId>
         <artifactId>sjql-kotlin</artifactId>
-        <version>0.7.0</version>
+        <version>0.7.1</version>
     </dependency>
 </dependencies>
 ```

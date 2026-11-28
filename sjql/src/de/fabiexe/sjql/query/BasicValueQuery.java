@@ -42,7 +42,8 @@ public class BasicValueQuery<T extends @Nullable Object> extends BasicQuery<List
         Query<List<ReadableRow>> rowQuery = new BasicRowQuery(database, tables, connectionSupplier)
                 .where(condition)
                 .orderBy(ordering)
-                .limit(limit);
+                .limit(limit)
+                .offset(offset);
         for (ReadableRow row : rowQuery.executeNotNull()) {
             result.add(table.getRowMapper().apply(row));
         }

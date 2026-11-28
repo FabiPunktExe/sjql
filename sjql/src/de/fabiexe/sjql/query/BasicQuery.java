@@ -35,6 +35,9 @@ public abstract class BasicQuery<T extends @Nullable Object> implements Query<T>
     /** The optional {@code LIMIT}, or {@code null} if none was set. */
     protected @Nullable Long limit = null;
 
+    /** The optional {@code OFFSET}, or {@code null} if none was set. */
+    protected @Nullable Long offset = null;
+
     /**
      * Creates a new basic query for the given tables.
      *
@@ -90,6 +93,12 @@ public abstract class BasicQuery<T extends @Nullable Object> implements Query<T>
     @Override
     public Query<T> limit(@Nullable Long limit) {
         this.limit = limit;
+        return this;
+    }
+
+    @Override
+    public Query<T> offset(@Nullable Long offset) {
+        this.offset = offset;
         return this;
     }
 

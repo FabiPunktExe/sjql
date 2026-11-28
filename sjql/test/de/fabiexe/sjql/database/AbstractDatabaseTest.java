@@ -362,6 +362,52 @@ public abstract class AbstractDatabaseTest {
     }
 
     @Test
+    public void testLimitAndOffset() throws SQLException {
+        database.throwingTransaction(() -> {
+            insertCoffee("Espresso", 2.5);
+            insertCoffee("Latte", 3.5);
+            insertCoffee("Cappuccino", 3.0);
+        });
+
+        List<Coffee> coffees = database.throwingTransaction(() -> Coffee.TABLE.select()
+                .orderBy(Coffee.NAME, true)
+                .limit(2L)
+                .execute());
+        assertEquals(
+                List.of(new Coffee("Cappuccino", 3.0), new Coffee("Espresso", 2.5)),
+                coffees
+        );
+
+        coffees = database.throwingTransaction(() -> Coffee.TABLE.select()
+                .orderBy(Coffee.NAME, true)
+                .limit(1L)
+                .offset(1L)
+                .execute());
+        assertEquals(List.of(new Coffee("Espresso", 2.5)), coffees);
+
+        // Offset without a limit requires database-specific syntax.
+        coffees = database.throwingTransaction(() -> Coffee.TABLE.select()
+                .orderBy(Coffee.NAME, true)
+                .offset(2L)
+                .execute());
+        assertEquals(List.of(new Coffee("Latte", 3.5)), coffees);
+
+        // offset(null) removes a previously set offset.
+        coffees = database.throwingTransaction(() -> Coffee.TABLE.select()
+                .orderBy(Coffee.NAME, true)
+                .offset(2L)
+                .offset(null)
+                .execute());
+        assertEquals(3, coffees.size());
+
+        // An offset beyond the result set returns no rows.
+        coffees = database.throwingTransaction(() -> Coffee.TABLE.select()
+                .offset(10L)
+                .execute());
+        assertTrue(coffees.isEmpty());
+    }
+
+    @Test
     public void testJoinValidation() {
         assertThrows(IllegalArgumentException.class, () ->
                 database.throwingTransaction(() -> Coffee.TABLE.alias("x").combine(Coffee.TABLE.alias("x"))));

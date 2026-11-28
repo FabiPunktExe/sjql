@@ -104,9 +104,7 @@ public class BasicRowQuery extends BasicQuery<List<ReadableRow>> {
                 }
             }
         }
-        if (limit != null) {
-            sql.append(" LIMIT ").append(limit);
-        }
+        sql.append(database.buildPaginationSql(limit, offset));
         return Map.entry(sql.toString(), parameters);
     }
 }

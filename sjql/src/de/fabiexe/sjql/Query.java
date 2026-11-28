@@ -104,6 +104,16 @@ public interface Query<T extends @Nullable Object> {
     Query<T> limit(@Nullable Long limit);
 
     /**
+     * Adds an {@code OFFSET} clause to the query with the specified offset.
+     * The offset is applied after the {@code ORDER BY} clause and is combined with
+     * the {@code LIMIT} clause, if one is set.
+     *
+     * @param offset The number of results to skip, or {@code null} to skip none
+     * @return A {@link Query} with the added {@code OFFSET} clause
+     */
+    Query<T> offset(@Nullable Long offset);
+
+    /**
      * Adds a {@code COUNT} clause to the query to count the number of results.
      *
      * @return A {@link Query} that returns the count of results when executed

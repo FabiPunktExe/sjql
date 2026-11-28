@@ -9,3 +9,4 @@ infix fun <T : Any> Query<T>.orderBy(expression: Expression): Query<T> = orderBy
 fun <T : Any> Query<T>.orderBy(column: Column<*>, ascending: Boolean = true): Query<T> = orderBy(column, ascending)
 infix fun <T : Any> Query<T>.orderBy(column: Column<*>): Query<T> = orderBy(column, true)
 infix fun <T : Any> Query<T>.limit(limit: Long): Query<T> = limit(limit)
+infix fun <T : Any> Query<T>.offset(offset: Long): Query<T> = offset(offset)

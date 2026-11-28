@@ -35,6 +35,11 @@ public record ConstantQuery<T extends @Nullable Object>(T value) implements Quer
     }
 
     @Override
+    public Query<T> offset(@Nullable Long offset) {
+        return this;
+    }
+
+    @Override
     public Query<Long> count() {
         return new ConstantQuery<>(1L);
     }

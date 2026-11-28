@@ -60,6 +60,7 @@ Tables are typically defined as static constants within a Java record or class.
   - `orderBy(Expression, boolean)` and overloads for `Column`
   - `orderBy(List<Map.Entry<Expression, Boolean>>)` for multi-column ordering
   - `limit(Long)` / `limit(null)`
+  - `offset(Long)` / `offset(null)`
   - `count()` to return a `Query<Long>`
   - `execute()` returns the result (may be `null`)
   - `executeNotNull()` returns a non-null result or throws `NullPointerException`
@@ -106,7 +107,7 @@ Tables are typically defined as static constants within a Java record or class.
 - Kotlin extension functions provide idiomatic infix syntax for comparisons and query building.
 - `Column` infix operators: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`.
 - `Expression` infix operators: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `and`, `or`, `xor`.
-- `Query` extensions: infix `where`, `orderBy`, `limit`.
+- `Query` extensions: infix `where`, `orderBy`, `limit`, `offset`.
 - `TableRef` operator: `tableRef[column]` returns a `ColumnRef<T>`.
 - Kotlin-specific column types:
   - `Table.kUuidColumn(name)` maps `kotlin.uuid.Uuid` to/from `java.util.UUID`.
@@ -131,7 +132,7 @@ Tables are typically defined as static constants within a Java record or class.
 
 - **Null Safety:** The project uses JSpecify annotations (`@Nullable`, `@NonNull`, `@NullMarked`). Kotlin callers use platform types accordingly.
 
-- **SQL Generation:** `SQLUtil` is a utility class for generating parameterized SQL strings and setting JDBC parameters. `buildFromClause` renders the comma-separated `FROM` list, and the table-aware `buildSql` overload qualifies plain columns automatically.
+- **SQL Generation:** `SQLUtil` is a utility class for generating parameterized SQL strings and setting JDBC parameters. `buildFromClause` renders the comma-separated `FROM` list, and the table-aware `buildSql` overload qualifies plain columns automatically. `BasicDatabase.buildPaginationSql` renders `LIMIT`/`OFFSET` and is overridden by `SQLiteDatabase`, which requires a `LIMIT` clause before `OFFSET`.
 
 - **Column Types:**
   - Primitive columns stored directly in the database: `IntColumn`, `LongColumn`, `FloatColumn`, `DoubleColumn`, `BooleanColumn`, `StringColumn`, `UUIDColumn`, `TimestampColumn`.

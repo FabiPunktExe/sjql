@@ -44,6 +44,16 @@ public class SQLiteDatabase extends BasicDatabase {
     }
 
     @Override
+    public String buildPaginationSql(@Nullable Long limit, @Nullable Long offset) {
+        // SQLite requires LIMIT before OFFSET; negative limit = no limit
+        if (limit == null && offset != null) {
+            return " LIMIT -1 OFFSET " + offset;
+        } else {
+            return super.buildPaginationSql(limit, offset);
+        }
+    }
+
+    @Override
     public String escapeTableName(String name) {
         return "\""  + name + "\"";
     }
