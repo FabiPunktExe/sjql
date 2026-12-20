@@ -13,3 +13,4 @@ settings:
     enabled: true
     group: de.fabiexe
     version: 0.7.1
+    publishSources: true
