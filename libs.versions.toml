@@ -1,7 +1,7 @@
 [versions]
 kotlinx-coroutines = "1.11.0"
 jspecify = "1.0.1"
-h2 = "2.5.252"
+h2 = "2.6.260"
 sqlite = "3.55.0.0"
 postgresql = "42.7.15"
 junit = "6.1.3"
